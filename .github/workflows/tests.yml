@@ -1,0 +1,69 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Analytics and Spark Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build analytics image
+        run: |
+          docker compose -f compose.analytics.yml build analytics
+
+      - name: Run analytics tests
+        run: |
+          for test in \
+            test_consultas.py \
+            test_invariantes.py \
+            test_limpieza.py \
+            test_elasticsearch_export.py
+          do
+            docker compose -f compose.analytics.yml run --rm --no-deps \
+              -e PYTHONPATH=/app \
+              -v "$PWD/tests:/tests:ro" \
+              analytics python "/tests/$test"
+          done
+
+      - name: Run Spark benchmark tests
+        run: |
+          docker compose -f compose.analytics.yml run --rm --no-deps \
+            -e PYTHONPATH=/app:/benchmarks:/tests \
+            -v "$PWD/benchmarks/spark:/benchmarks:ro" \
+            -v "$PWD/tests:/tests:ro" \
+            analytics python /benchmarks/test_experimentos.py
+
+          docker compose -f compose.analytics.yml run --rm --no-deps \
+            -e PYTHONPATH=/app:/benchmarks:/tests \
+            -v "$PWD/benchmarks/spark:/benchmarks:ro" \
+            -v "$PWD/tests:/tests:ro" \
+            analytics python /benchmarks/test_particiones.py
+
+  cache-integration:
+    name: Cache Integration Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose
+        run: docker compose -f compose.cache.yml config --quiet
+
+      - name: Run cache smoke test
+        run: bash experiments/cache/zipf.sh --smoke
+
+      - name: Clean up containers
+        if: always()
+        run: docker compose -f compose.cache.yml down

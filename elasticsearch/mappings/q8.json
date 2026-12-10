@@ -1,0 +1,35 @@
+{
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "id": {
+        "type": "keyword"
+      },
+      "fecha": {
+        "type": "date",
+        "format": "yyyy-MM-dd"
+      },
+      "temporada": {
+        "type": "integer"
+      },
+      "equipo_local": {
+        "type": "keyword"
+      },
+      "equipo_visita": {
+        "type": "keyword"
+      },
+      "goles_local": {
+        "type": "integer"
+      },
+      "goles_visita": {
+        "type": "integer"
+      },
+      "goles_totales": {
+        "type": "integer"
+      }
+    }
+  },
+  "settings": {
+    "number_of_replicas": 0
+  }
+}

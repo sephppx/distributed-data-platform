@@ -1,0 +1,19 @@
+{
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "goles_totales": {
+        "type": "integer"
+      },
+      "partidos": {
+        "type": "integer"
+      },
+      "promedio_goles": {
+        "type": "double"
+      }
+    }
+  },
+  "settings": {
+    "number_of_replicas": 0
+  }
+}

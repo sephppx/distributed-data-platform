@@ -1,0 +1,25 @@
+{
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "equipo": {
+        "type": "keyword"
+      },
+      "temporada": {
+        "type": "integer"
+      },
+      "gf": {
+        "type": "integer"
+      },
+      "gc": {
+        "type": "integer"
+      },
+      "diferencia": {
+        "type": "integer"
+      }
+    }
+  },
+  "settings": {
+    "number_of_replicas": 0
+  }
+}

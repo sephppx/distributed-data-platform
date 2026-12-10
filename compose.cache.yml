@@ -1,0 +1,60 @@
+name: distributed-data-cache
+
+services:
+  redis:
+    image: redis:7-alpine
+    command:
+      [
+        "redis-server",
+        "--maxmemory",
+        "${REDIS_MEMORY:-10mb}",
+        "--maxmemory-policy",
+        "${REDIS_POLICY:-allkeys-lru}"
+      ]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  source-api:
+    build: ./services/source-api
+    depends_on: [redis]
+    environment:
+      # Use local snapshots by default for reproducible experiments.
+      - SOCCERWAY_OFFLINE=${SOCCERWAY_OFFLINE:-true}
+
+  cache-api:
+    build: ./services/cache-api
+    depends_on: [redis, source-api]
+    environment:
+      - REDIS_HOST=redis
+      - TTL_SECONDS=${TTL_SECONDS:-300}
+      - EXPERIMENTO_CACHE=${EXPERIMENTO_CACHE:-false}
+      - CACHE_PADDING_BYTES=${CACHE_PADDING_BYTES:-0}
+    ports:
+      - "127.0.0.1:8000:5000"
+
+  metrics-api:
+    build: ./services/metrics-api
+    volumes:
+      - ${CACHE_DATA_DIR:-./runtime/cache/data}:/app/data
+    ports:
+      - "127.0.0.1:9000:5000"
+
+  traffic-generator:
+    build: ./services/traffic-generator
+    depends_on: [cache-api, source-api, metrics-api]
+    volumes:
+      - ${CACHE_DATA_DIR:-./runtime/cache/data}:/app/data
+    environment:
+      - CACHE_URL=http://cache-api:5000/consulta
+      - METRICAS_URL=http://metrics-api:5000/evento
+      - HEALTH_URL=http://source-api:5000/health
+      - DISTRIBUCION=zipf
+      - ZIPF_S=1.0
+      - LLEGADAS=poisson
+      - N_CONSULTAS=1000
+      - TASA_ARRIBO=20
+      - SEED=42
+      - CSV_SALIDA=/app/data/generador_zipf.csv

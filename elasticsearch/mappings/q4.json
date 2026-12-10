@@ -1,0 +1,16 @@
+{
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "resultado": {
+        "type": "keyword"
+      },
+      "partidos": {
+        "type": "integer"
+      }
+    }
+  },
+  "settings": {
+    "number_of_replicas": 0
+  }
+}

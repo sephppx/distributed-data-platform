@@ -1,0 +1,16 @@
+{
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "equipo": {
+        "type": "keyword"
+      },
+      "goles": {
+        "type": "integer"
+      }
+    }
+  },
+  "settings": {
+    "number_of_replicas": 0
+  }
+}

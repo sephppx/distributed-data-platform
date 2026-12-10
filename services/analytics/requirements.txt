@@ -1,0 +1,4 @@
+pyspark==4.2.0
+pymongo==4.19.0
+elasticsearch==9.5.1
+matplotlib==3.11.2

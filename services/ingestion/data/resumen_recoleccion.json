@@ -1,0 +1,77 @@
+{
+ "fecha": "2026-10-26",
+ "total": 1053,
+ "unicos": 1053,
+ "temporadas": [
+  {
+   "temporada": 2017,
+   "url": "https://cl.soccerway.com/chile/liga-de-primera-2017/resultados/",
+   "partidos": 103,
+   "segundos": 0.1,
+   "error": null
+  },
+  {
+   "temporada": 2018,
+   "url": "https://cl.soccerway.com/chile/liga-de-primera-2018/resultados/",
+   "partidos": 108,
+   "segundos": 1.58,
+   "error": null
+  },
+  {
+   "temporada": 2019,
+   "url": "https://cl.soccerway.com/chile/liga-de-primera-2019/resultados/",
+   "partidos": 105,
+   "segundos": 1.79,
+   "error": null
+  },
+  {
+   "temporada": 2020,
+   "url": "https://cl.soccerway.com/chile/liga-de-primera-2020/resultados/",
+   "partidos": 106,
+   "segundos": 3.25,
+   "error": null
+  },
+  {
+   "temporada": 2021,
+   "url": "https://cl.soccerway.com/chile/liga-de-primera-2021/resultados/",
+   "partidos": 106,
+   "segundos": 1.33,
+   "error": null
+  },
+  {
+   "temporada": 2022,
+   "url": "https://cl.soccerway.com/chile/liga-de-primera-2022/resultados/",
+   "partidos": 105,
+   "segundos": 1.37,
+   "error": null
+  },
+  {
+   "temporada": 2023,
+   "url": "https://cl.soccerway.com/chile/liga-de-primera-2023/resultados/",
+   "partidos": 104,
+   "segundos": 1.65,
+   "error": null
+  },
+  {
+   "temporada": 2024,
+   "url": "https://cl.soccerway.com/chile/liga-de-primera-2024/resultados/",
+   "partidos": 105,
+   "segundos": 1.55,
+   "error": null
+  },
+  {
+   "temporada": 2025,
+   "url": "https://cl.soccerway.com/chile/liga-de-primera-2025/resultados/",
+   "partidos": 105,
+   "segundos": 3.02,
+   "error": null
+  },
+  {
+   "temporada": 2026,
+   "url": "https://cl.soccerway.com/chile/liga-de-primera/resultados/",
+   "partidos": 106,
+   "segundos": 1.54,
+   "error": null
+  }
+ ]
+}

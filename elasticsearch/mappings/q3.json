@@ -1,0 +1,25 @@
+{
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "equipo": {
+        "type": "keyword"
+      },
+      "temporada": {
+        "type": "integer"
+      },
+      "puntos": {
+        "type": "integer"
+      },
+      "porcentaje_victorias": {
+        "type": "double"
+      },
+      "puntos_por_partido": {
+        "type": "double"
+      }
+    }
+  },
+  "settings": {
+    "number_of_replicas": 0
+  }
+}

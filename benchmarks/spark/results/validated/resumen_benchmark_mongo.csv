@@ -1,0 +1,9 @@
+prueba,variante,repeticiones,docs,docs_examinados,promedio_ms,desviacion_ms,min_ms,max_ms,promedio_ms_por_doc
+escritura,upsert_sin_indice,10,1053,,64.896,36.704,33.11,139.173,0.06163
+escritura,upsert_indice_temporada,10,1053,,62.237,51.125,31.689,198.348,0.059104
+escritura,insert_many_sin_indice,10,1053,,7.797,4.478,4.606,18.662,0.007404
+lectura,find_mongo,10,1053,,32.461,39.88,2.8,133.928,0.030827
+lectura,parallelize_count,10,1053,,173.224,175.395,42.277,618.815,0.164506
+lectura,total_hacia_spark,10,1053,,205.685,209.293,47.196,752.743,0.195333
+busqueda_temporada_2024,sin_indice,10,105,1053,1.023,0.425,0.675,1.868,0.009739
+busqueda_temporada_2024,indice_temporada,10,105,105,0.563,0.283,0.393,1.105,0.005359
