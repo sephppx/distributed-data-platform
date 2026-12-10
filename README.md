@@ -1,5 +1,7 @@
 # Distributed Data Platform
 
+[![Tests](https://github.com/sephppx/distributed-data-platform/actions/workflows/tests.yml/badge.svg)](https://github.com/sephppx/distributed-data-platform/actions/workflows/tests.yml)
+
 A local-first, containerized data platform demonstrating cache behavior, data ingestion, distributed processing patterns, analytical indexing, and visualization using football datasets.
 
 **Python · Docker Compose · Redis · MongoDB · Apache Spark · Elasticsearch · Kibana · GitHub Actions**
